@@ -16,14 +16,19 @@ Proyecto de análisis de datos sobre viajes en taxi en Chicago (noviembre de 201
 | `moved_project_sql_result_04.csv` | Barrios de destino y promedio de viajes (`dropoff_location_name`, `average_trips`) |
 | `moved_project_sql_result_07.csv` | Viajes del Loop a O'Hare en sábado, con fecha, clima y duración (`start_ts`, `weather_conditions`, `duration_seconds`) |
 
-Los archivos provienen de consultas SQL realizadas previamente sobre la base de datos de viajes.
+Los archivos provienen de consultas SQL sobre la base de datos de viajes. El repositorio incluye además:
+
+- `viajes_loop_ohare_sabados.sql`: consulta que genera `moved_project_sql_result_07.csv`. Une los viajes con el clima de cada hora y lo clasifica como `Good` o `Bad`.
+- `descarga_clima.py`: descarga la tabla de clima de Chicago de 2017 y la convierte en un DataFrame.
 
 ## Herramientas
 
+- SQL (PostgreSQL)
 - Python 3
 - pandas, NumPy
 - Matplotlib
 - SciPy (`stats.ttest_ind`)
+- requests, BeautifulSoup
 - Jupyter Notebook
 
 ## Proceso
@@ -48,7 +53,7 @@ Los archivos provienen de consultas SQL realizadas previamente sobre la base de 
 ```bash
 git clone <url-del-repositorio>
 cd <carpeta-del-repositorio>
-pip install pandas numpy matplotlib scipy jupyter
+pip install pandas numpy matplotlib scipy jupyter requests beautifulsoup4 lxml
 jupyter notebook Proyecto8.ipynb
 ```
 
@@ -58,6 +63,8 @@ Los archivos CSV deben estar en la misma carpeta que el notebook.
 
 ```
 ├── Proyecto8.ipynb
+├── descarga_clima.py
+├── viajes_loop_ohare_sabados.sql
 ├── moved_project_sql_result_01.csv
 ├── moved_project_sql_result_04.csv
 ├── moved_project_sql_result_07.csv
